@@ -1,0 +1,36 @@
+Run: 2026-12-31 07:34
+
+test_id: T01
+test_case: Normal input
+expected: {'valid': 483, 'net_sales': 699180.0, 'gross_profit': 244662.88, 'margin': 0.3499, 'return_rate': 0.0807, 'formula_errors': 0}
+observed: {'valid': 483, 'net_sales': 699180, 'gross_profit': 244662.88, 'margin': 0.3499, 'return_rate': 0.0807, 'formula_errors': 0}
+pass_fail: PASS
+evidence: Plain-Python recalculation vs By_Month_Category TOTAL; see Reconciliation sheet
+
+test_id: T02
+test_case: Empty input (header only)
+expected: {'valid': 0, 'net_sales': 0, 'gross_profit': 0, 'margin': 'N/A', 'return_rate': 'N/A', 'formula_errors': 0}
+observed: {'valid': 0, 'net_sales': 0, 'gross_profit': 0, 'margin': 'N/A', 'return_rate': 'N/A', 'formula_errors': 0}
+pass_fail: PASS
+evidence: tests/SYNTHETIC_T02_empty_output.xlsx
+
+test_id: T03
+test_case: Constraint violations (duplicate, date, price, quantity, flag, repeated id)
+expected: {'valid': 2, 'net_sales': 200, 'gross_profit': 80, 'margin': 0.4, 'return_rate': 0.5, 'formula_errors': 0}
+observed: {'valid': 2, 'net_sales': 200, 'gross_profit': 80, 'margin': 0.4, 'return_rate': 0.5, 'formula_errors': 0}
+pass_fail: PASS
+evidence: tests/SYNTHETIC_T03_violations_output.xlsx
+
+test_id: T04
+test_case: Zero net sales (all rows returned)
+expected: {'valid': 1, 'net_sales': 0, 'gross_profit': 0, 'margin': 'N/A', 'return_rate': 1, 'formula_errors': 0}
+observed: {'valid': 1, 'net_sales': 0, 'gross_profit': 0, 'margin': 'N/A', 'return_rate': 1, 'formula_errors': 0}
+pass_fail: PASS
+evidence: tests/SYNTHETIC_T04_zero_sales_output.xlsx
+
+test_id: T05
+test_case: Missing input file
+expected: ERROR: input file not found: tests/does_not_exist.csv
+observed: ERROR: input file not found: tests/does_not_exist.csv
+pass_fail: PASS
+evidence: tests/test_log.txt
